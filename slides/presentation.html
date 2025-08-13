@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>A Geriatric Millennial's Guide to AI</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/theme/white.min.css"
+    />
+    <style>
+      :root {
+        --r-heading-text-transform: lowercase;
+        --r-heading-color: #555;
+      }
+      .reveal h1,
+      .reveal h2,
+      .reveal h3 {
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      }
+      .reveal .slides section {
+        text-align: left;
+      }
+      .reveal .title-slide {
+        text-align: center;
+      }
+      .reveal .subtitle {
+        color: #7f8c8d;
+        font-style: italic;
+        animation: fadeInUp 1s ease-out 0.5s both;
+      }
+      .reveal blockquote {
+        font-style: italic;
+        background: #f8f9fa;
+        border-left: 4px solid #3498db;
+        padding: 20px;
+        margin: 20px 0;
+        animation: slideInLeft 0.8s ease-out;
+      }
+
+      .reveal cite {
+        animation: slideInLeft 0.8s ease-out 0.5s both;
+      }
+
+      .reveal .highlight {
+        background-color: #fff3cd;
+        padding: 2px 6px;
+        border-radius: 3px;
+        animation: pulse 2s infinite;
+      }
+      .reveal .credentials {
+        font-size: 0.8em;
+        color: #6c757d;
+        margin-top: 20px;
+        animation: fadeIn 1s ease-out 1s both;
+      }
+
+      /* Animation keyframes */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      @keyframes typewriter {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+        }
+      }
+
+      @keyframes blink {
+        0%,
+        50% {
+          border-color: transparent;
+        }
+        51%,
+        100% {
+          border-color: #2c3e50;
+        }
+      }
+
+      /* Fragment animations */
+      .reveal .fragment {
+        transition: all 0.6s ease;
+      }
+
+      .reveal .fragment.fade-up {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+
+      .reveal .fragment.fade-up.visible {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .reveal .fragment.slide-left {
+        transform: translateX(-50px);
+        opacity: 0;
+      }
+
+      .reveal .fragment.slide-left.visible {
+        transform: translateX(0);
+        opacity: 1;
+      }
+
+      /* Title animation */
+      .title-slide h1 {
+        animation: fadeInUp 1s ease-out;
+      }
+
+      /* Hover effects */
+      .reveal .highlight:hover {
+        background-color: #ffeaa7;
+        transform: scale(1.1);
+        transition: all 0.3s ease;
+      }
+
+      /* Section-specific animations */
+      .reveal .present h2 {
+        animation: fadeInUp 0.8s ease-out;
+      }
+
+      .reveal .present h3 {
+        animation: fadeInUp 0.8s ease-out 0.2s both;
+      }
+
+      /* Spin animation */
+      .reveal .fragment.spin {
+        transform: rotate(-160deg);
+        opacity: 0;
+      }
+
+      .reveal .fragment.spin.visible {
+        transform: rotate(var(--rotation, 0deg));
+        opacity: 1;
+      }
+
+      /* Spinning articles layout */
+      .spinning-articles {
+        position: relative;
+        height: 60vh;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .reveal .article-image {
+        position: absolute;
+        max-width: 80%;
+        max-height: 80%;
+        object-fit: cover;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        transition: all 0.5s ease-out !important;
+        animation-delay: var(--delay, 0s);
+      }
+
+      .article-image:nth-child(1) {
+        top: 15%;
+        left: 15%;
+      }
+      .article-image:nth-child(2) {
+        top: 25%;
+        right: 10%;
+      }
+      .article-image:nth-child(3) {
+        bottom: 30%;
+        left: 20%;
+      }
+      .article-image:nth-child(4) {
+        bottom: 20%;
+        right: 15%;
+      }
+
+      .article-image:hover {
+        transform: rotate(0deg) scale(1.1);
+        z-index: 10;
+      }
+
+      .fragment.graph,
+      .fragment.graph.custom.visible {
+        opacity: 0;
+        transition: none !important;
+      }
+      .fragment.graph.current-fragment.visible {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+        <section class="title-slide">
+          <img
+            src="./images/title.png"
+            alt="A Geriatric Millennial's Guide to AI"
+            style="
+              max-width: 100%;
+              height: auto;
+              margin-top: 20px;
+              max-height: 50vh;
+            "
+          />
+          <p class="subtitle">a geriatric millennial's guide to AI</p>
+          <aside class="notes">Shhh, these are your private notes 📝</aside>
+        </section>
+
+        <section>
+          <section>
+            <h2>What This Talk Is Not</h2>
+            <ul>
+              <li class="fragment fade-up">a "how to code with AI" tutorial</li>
+              <li class="fragment fade-up">(exclusively) about copilot</li>
+              <li class="fragment fade-up">AI hype (I hope)</li>
+              <li class="fragment fade-up">about AI safety</li>
+              <li class="fragment fade-up">endorsed by ai-wg</li>
+            </ul>
+            <aside class="notes">ai safety - but if you follow what's in here you'll be on a good path</aside>
+          </section>
+          <section>
+            <h2>What This Talk Is</h2>
+            <ul>
+              <li class="fragment fade-up">
+                a snapshot of my frenzied mission to use AI well
+              </li>
+              <li class="fragment fade-up">
+                aimed at everyone, not just developers
+              </li>
+              <li class="fragment fade-up">(probably) a bit philosophical</li>
+              <li class="fragment fade-up">
+                a bit of a therapy session for me
+              </li>
+              <li class="fragment fade-up">
+                presented by some guy who doesn't know an awful lot about AI
+              </li>
+            </ul>
+            <aside class="notes">going to be interchanging between ai, llm, gemini, ChatGPT</aside>
+          </section>
+        </section>
+
+        <section>
+          <h2>Why this talk? Why me?</h2>
+          <ul>
+            <li class="fragment fade-up">
+              I was born in 1984 so I've seen <em class="highlight">a lot</em> of change
+            </li>
+            <li class="fragment fade-up">constitutionally curious</li>
+            <li class="fragment fade-up">tell me I can't do something and I'll do it</li>
+            <li class="fragment fade-up">I'm reaching the age where new tech is mysterious</li>
+            <li class="fragment fade-up">
+              geriatic superpowers
+            </li>
+          </ul>
+          <aside class="notes">
+            straddle the line between digital native and digital adapter, she believes they can bridge the divide between older and younger workers in the workplace, teaching both traditional body language and digital skills
+        </section>
+
+        <section>
+          <section>
+            <h2>The new world</h2>
+            <div class="spinning-articles">
+              <img
+                src="images/articles/Screenshot 2025-08-04 at 21.18.50.png"
+                class="article-image fragment spin"
+                style="--delay: 0.2s; --rotation: 15deg"
+              />
+              <img
+                src="images/articles/Screenshot 2025-08-04 at 21.19.45.png"
+                class="article-image fragment spin"
+                style="--delay: 0.5s; --rotation: -12deg"
+              />
+              <img
+                src="images/articles/Screenshot 2025-08-04 at 21.20.28.png"
+                class="article-image fragment spin"
+                style="--delay: 0.8s; --rotation: 8deg"
+              />
+              <img
+                src="images/articles/Screenshot 2025-08-04 at 21.35.22.png"
+                class="article-image fragment spin"
+                style="--delay: 1.1s; --rotation: 3deg"
+              />
+              <img
+                src="images/articles/Screenshot 2025-08-04 at 21.20.47.png"
+                class="article-image fragment spin"
+                style="--delay: 1.4s; --rotation: -20deg"
+              />
+              <img
+                src="images/articles/diet.png"
+                class="article-image fragment spin"
+                style="--delay: 1.6s; --rotation: -5deg"
+              />
+            </div>
+          </section>
+
+          <section>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 60vh;
+              "
+            >
+              <img
+                src="images/do-not-want-guy.jpg"
+                style="max-width: 60%; max-height: 80%; object-fit: contain"
+              />
+            </div>
+          </section>
+        </section>
+
+        <section>
+          <section>
+            <h2>So what's the problem?</h2>
+            <ul>
+              <li class="fragment fade-up">skills atrophy</li>
+              <li class="fragment fade-up">losing the ability to learn</li>
+              <li class="fragment fade-up">forgetting how to think critically</li>
+              <li class="fragment fade-up">no deliberate practice</li>
+              <li class="fragment fade-up">misplaced trust</li>
+              <li class="fragment fade-up"><em class="highlight">non-engagement</em></li>
+            </ul>
+          </section>
+          <section>
+            <h2>Key take aways</h2>
+            <ul>
+              <li class="fragment fade-up">the zombie apocalypse is nigh</li>
+              <li class="fragment fade-up">AI's not worth it</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>fin</h2>
+            <img
+              src="./images/mic-drop.png"
+              alt="cheeky mic drop"
+              style="
+                max-width: 100%;
+                height: auto;
+                margin-top: 20px;
+                max-height: 50vh;
+              "
+            />
+
+            <p class="subtitle">questions?</p>
+          </section>
+        </section>
+
+        <section>
+          <h2>But seriously...</h2>
+        </section>
+
+        <section>
+          <h2>a tiny bit of history</h2>
+          <ul>
+            <li class="fragment fade-up">
+              <strong>1950s:</strong> Turing Test
+            </li>
+            <li class="fragment fade-up">
+              <strong>1956:</strong> birth of the term "AI"
+            </li>
+            <li class="fragment fade-up">
+              <strong>1980s:</strong> Expert Systems and the first hype wave
+            </li>
+            <li class="fragment fade-up">
+              <strong>2012:</strong> computer vision breakthroughs
+            </li>
+            <li class="fragment fade-up">
+              <strong>2017:</strong> Transformer architecture
+            </li>
+            <li class="fragment fade-up">
+              <strong>2022:</strong> ChatGPT launch making LLMs mainstream
+            </li>
+          </ul>
+          <aside class="notes">
+            Turing's paper "Computing Machinery and Intelligence".
+            <br />
+            The Dartmouth Conference in 1956 is considered the birth of AI as a field. It established the foundation for AI research and development. It was here that the term "artificial intelligence" was coined by John McCarthy, Claude Shannon, and others.
+            <br />
+            <strong>1980s:</strong> expert systems were rule-based AI that mimicked human expertise.
+            <br />
+            <strong>1990s:</strong> AI research faced challenges and funding cuts.
+            <br />
+          </aside>
+        </section>
+
+
+
+        <section>
+          <section>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                height: 60vh;
+              "
+            >
+              <img src="./images/bsg.gif" style="height: 80vh" />
+            </div>
+            <aside class="notes">
+              As BSG has told us, "all of this has happened before, and it will
+              happen again."
+            </aside>
+          </section>
+          <section>
+            <ul>
+              <li class="">
+                <strong>Before Internet:</strong> I know how to be bored
+              </li>
+              <li class="fragment fade-up">
+                <strong>After Internet:</strong> there's always something to do
+              </li>
+              <li class="fragment fade-up">
+                <strong>Before Google:</strong> I remember facts
+              </li>
+              <li class="fragment fade-up">
+                <strong>After Google:</strong> know where to find facts
+              </li>
+              <li class="fragment fade-up">
+                <strong>Before AI:</strong> I use my brain
+              </li>
+              <li class="fragment fade-up">
+                <strong>Fear (and evidence?) After AI:</strong> lobotomy
+              </li>
+            </ul>
+            <aside class="notes">
+              The shift from "I remember facts" to "I know where to find facts"
+              is significant. It reflects a change in how we access and process
+              information in the digital age.
+              <br />
+              4 TV channels: always something to watch. Now, everything's boring
+            </aside>
+          </section>
+          <section>
+            <h2>facts and hypotheses</h2>
+            <ul>
+              <li class="fragment fade-up">
+                <strong>Fact:</strong> I have a lazy human brain
+              </li>
+              <li class="fragment fade-up">
+                <strong>Fact:</strong> younger generations are embracing AI
+              </li>
+              <li class="fragment fade-up">
+                <strong>Fact:</strong> AI can be confidently wrong
+              </li>
+              <li class="fragment fade-up">
+                <strong>Hypothesis:</strong> AI is here to stay
+              </li>
+              <li class="fragment fade-up">
+                <strong>Hypothesis:</strong> there is a non-destructive way
+              </li>
+              <li class="fragment fade-up">
+                <strong>Hypothesis:</strong> I'll find it and
+                <span class="fragment strike">take over the world</span>
+                <span class="fragment fade-up">
+                  <span class="fragment strike"
+                    >be able to keep up with the kids</span
+                  >
+                </span>
+                <span class="fragment fade-up">
+                  have a new superpower bridging pre and post LLM worlds
+                </span>
+              </li>
+            </ul>
+          </section>
+        </section>
+
+        <section>
+          <section>
+            <h2>some ground rules</h2>
+            <ul>
+                <li class="fragment fade-up">
+                    <strong>be curious</strong> <span class="fragment fade-up">invite AI to participate</span>
+                </li>
+                <li class="fragment fade-up">
+                    <strong>remain in control</strong> <span class="fragment fade-up">and be the human in the loop</span>
+                </li>
+                <li class="fragment fade-up">
+                    <strong>treat it like a person</strong> <span class="fragment fade-up">great output comes from considered input</span>
+                </li>
+                <li class="fragment fade-up">
+                    <strong>be open minded</strong> <span class="fragment fade-up">realising that this is the worst AI will ever be</span>
+                </li>
+            </ul>
+          </section>
+          <section>
+            <h2>
+                inviting AI into my my life
+            </h2>
+            <ul>
+                <li class="fragment fade-up">what do I want it to do?</li>
+                <li class="fragment fade-up">what do I not want it to do?</li>
+                <li class="fragment fade-up">what's it good at?</li>
+                <li class="fragment fade-up">what's it bad at?</li>
+                <li class="fragment fade-up">🤷 <em class="highlight fragment fade-up">I need to try all the things to find out</em></li>
+            </ul>
+          </section>
+        </section>
+
+        <section>
+          <section>
+            <h2>There are different kinds of&nbsp;task</h2>
+            <ul>
+              <li class="fragment fade-up">creating</li>
+              <li class="fragment fade-up">remembering</li>
+              <li class="fragment fade-up">researching and evaluating</li>
+              <li class="fragment fade-up">explaining and learning</li>
+              <li class="fragment fade-up">critiquing</li>
+              <li class="fragment fade-up">high stakes/low stakes</li>
+            </ul>
+          </section>
+          <section>
+            <h2>trust, but verify</h2>
+            <div
+              style="
+                position: relative;
+                max-width: 100%;
+                height: 50vh;
+                margin-top: 20px;
+              "
+            >
+              <img
+                src="./images/levels-of-risk-0.png"
+                alt="trust but verify - level 0"
+                class="fragment graph custom"
+                data-fragment-index="0"
+                style="
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  max-width: 100%;
+                  max-height: 100%;
+                  object-fit: contain;
+                "
+              />
+              <img
+                src="./images/levels-of-risk-1.png"
+                alt="trust but verify - level 1"
+                class="fragment graph custom"
+                data-fragment-index="1"
+                style="
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  max-width: 100%;
+                  max-height: 100%;
+                  object-fit: contain;
+                "
+              />
+              <img
+                src="./images/levels-of-risk-2.png"
+                alt="trust but verify - level 2"
+                class="fragment graph custom"
+                data-fragment-index="2"
+                style="
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  max-width: 100%;
+                  max-height: 100%;
+                  object-fit: contain;
+                "
+              />
+              <img
+                src="./images/levels-of-risk-3.png"
+                alt="trust but verify - level 3"
+                class="fragment graph custom"
+                data-fragment-index="3"
+                style="
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  max-width: 100%;
+                  max-height: 100%;
+                  object-fit: contain;
+                "
+              />
+              <img
+                src="./images/levels-of-risk-4.png"
+                alt="trust but verify - level 4"
+                class="fragment graph custom"
+                data-fragment-index="4"
+                style="
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  max-width: 100%;
+                  max-height: 100%;
+                  object-fit: contain;
+                "
+              />
+              <img
+                src="./images/levels-of-risk-5.png"
+                alt="trust but verify - level 5"
+                class="fragment graph custom"
+                data-fragment-index="5"
+                style="
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  max-width: 100%;
+                  max-height: 100%;
+                  object-fit: contain;
+                "
+              />
+            </div>
+            <aside class="notes">
+              I don't trust AI to do my job, but I do trust it to help me do my
+              job better.
+              https://excalidraw.com/#json=guWZll8S-coYh8DJhqBlf,F6_se92z7RKhSHUX6mdULg
+            </aside>
+          </section>
+        </section>
+
+        <section>
+          <section>
+            <h2>some actual use cases</h2>
+            <p>And we'll miss out copilot for coding (because that's too obvious)</p>
+          </section>
+          <section>
+            <h2>command line help with copilot</h2>
+            <ol>
+                <li class="fragment fade-up">
+                    ask for help using my existing expertise
+                </li>
+                <li class="fragment fade-up">
+                    get suggestions for ways to solve problem
+                </li>
+                <li class="fragment fade-up">
+                    go to <code>man</code> page and <em class="highlight">read relevant information</em>
+                </li>
+                <li class="fragment fade-up">
+                    level up without trawling esoteric documentation
+                </li>
+                <li class="fragment fade-up">
+                    (get nostalgic about the esoteric documentation)
+                </li>
+            </ol>
+          </section>
+          <section>
+            <h2>deep research with Gemini</h2>
+            <ol>
+                <li class="fragment fade-up">
+                    think about the problem I'm trying to solve
+                </li>
+                <li class="fragment fade-up">
+                    (a bit meta) ask Gemini to help me to write a prompt for Gemini
+                </li>
+                <li class="fragment fade-up">
+                    set gemini off <em class="fragment fade-in highlight">while I also perform my own research</em>
+                </li>
+                <li class="fragment fade-up">
+                    assess, combine, and iterate on our findings
+                </li>
+            </ol>
+            <aside class="notes">
+                I can get it to do research but crucially I have a choice to make.
+                Do I also do some research and activate my brain, or do I do
+                something else and gain time. What's the trade off for the task at
+                hand?
+            </aside>
+          </section>
+          <section>
+            <h2>check my understanding of articles and research</h2>
+            <ol>
+                <li class="fragment fade-up">
+                    read a paper
+                </li>
+                <li class="fragment fade-up">
+                    ask Gemini to read it <em class="fragment highlight fade-up">then ask me questions</em>
+                </li>
+                <li class="fragment fade-up">
+                    get Gemini to summarise it then see if I agree
+                </li>
+                <li class="fragment fade-up">
+                    summarise it myself then see if Gemini agrees
+                </li>
+            </ol>
+          </section>
+          <section>
+            <h2>a quick and dirty 7-ways or brainstorming session</h2>
+            <ol>
+                <li class="fragment fade-up">
+                    ask Gemini to create 7 contrasting solutions to a problem
+                </li>
+                <li class="fragment fade-up">
+                    provide my solution for comparison
+                </li>
+                <li class="fragment fade-up">
+                    dig into the details of interesting solutions
+                </li>
+                <li class="fragment fade-up">
+                    test assumptions and blind spots <em class="highlight fragment fade-up">by engaging in chat</em>
+                </li>
+            </ol>
+            <aside class="notes">
+                wins: diverse perspectives, faster ideation, improved problem-solving, discover my blind spots and biases and assumptions, find out what I don't know
+            </aside>
+          </section>
+          <section>
+            <h2>opinionated and targeted code reviews</h2>
+            <ul>
+                <li class="fragment fade-up">copilot personas with "specialities"</li>
+                <li class="fragment fade-up">get direct feedback on what's important</li>
+                <li class="fragment fade-up">saves time for me and reviewers</li>
+            </ul>
+            <aside class="notes">
+                1. security, 2. architecture, 3. wants the opposite, 4. prefers simplicity
+            </aside>
+          </section>
+        </section>
+
+
+        <section>
+          <section>
+            <h2>experiments which have failed</h2>
+            <ul>
+              <li class="fragment fade-up">relying solely on AI for research</li>
+              <li class="fragment fade-up">not iterating on feedback</li>
+              <li class="fragment fade-up">getting it to write documents</li>
+              <li class="fragment fade-up">accepting everything copilot suggests</li>
+            </ul>
+          </section>
+          <section>
+            <h2>bad copilot experiences</h2>
+            <ul>
+              <li class="fragment fade-up">accepting suggestions too soon</li>
+              <li class="fragment fade-up">using the wrong mode causing it to edit <em class="highlight">EVERYTHING</em></li>
+              <li class="fragment fade-up">letting it take control of the conversation</li>
+            </ul>
+          </section>
+          <section>
+            <h2>bad documentation practices</h2>
+            <ul>
+              <li class="fragment fade-up">writing bullets and getting AI to expand on them</li>
+              <li class="fragment fade-up">letting AI write too much</li>
+              <li class="fragment fade-up">not providing enough context</li>
+            </ul>
+          </section>
+          <section>
+            <div
+              style="
+                position: relative;
+                max-width: 100%;
+                height: 50vh;
+                margin-top: 20px;
+              "
+            >
+              <img
+                src="./images/docs.png"
+                class=" graph custom"
+                style="
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  max-width: 100%;
+                  max-height: 100%;
+                  object-fit: contain;
+                "
+              />
+              <img
+                src="./images/docs-1.png"
+                class="fragment graph custom"
+                style="
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  max-width: 100%;
+                  max-height: 100%;
+                  object-fit: contain;
+                "
+              />
+              <img
+                src="./images/docs-2.png"
+                class="fragment graph custom"
+                style="
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  max-width: 100%;
+                  max-height: 100%;
+                  object-fit: contain;
+                "
+              />
+              <img
+                src="./images/docs-3.png"
+                class="fragment graph custom"
+                style="
+                  position: absolute;
+                  top: 0;
+                  left: 0;
+                  max-width: 100%;
+                  max-height: 100%;
+                  object-fit: contain;
+                "
+              />
+            </div>
+            <aside class="notes">
+              https://excalidraw.com/#json=JrzoCqgwDGXvZbb9uDnAM,uL9RQOmtwLmVnsopeoEqnw
+            </aside>
+          </section>
+          <section>
+            <h2>not breaking tasks down</h2>
+            <ul>
+              <li class="fragment fade-up">expecting AI to be able to chain everything together</li>
+              <li class="fragment fade-up">losing track of the goal</li>
+              <li class="fragment fade-up">not allowing for iteration</li>
+              <li class="fragment fade-up">not creating a loop for me to step into</li>
+            </ul>
+          </section>
+        </section>
+
+        <section>
+          <section>
+            <h2>if done well, AI can</h2>
+            <ul>
+              <li class="fragment fade-up">be a sounding board for my thoughts</li>
+              <li class="fragment fade-up">show me what I don't know</li>
+              <li class="fragment fade-up">challenge my assumptions</li>
+              <li class="fragment fade-up">do the boring stuff so I can do the thinking</li>
+            </ul>
+          </section>
+          <section>
+            <h2>if done poorly, AI can</h2>
+            <ul>
+              <li class="fragment fade-up">reinforce my biases</li>
+              <li class="fragment fade-up">provide misleading information</li>
+              <li class="fragment fade-up">become a crutch for my thinking</li>
+              <li class="fragment fade-up">stifle creativity and exploration</li>
+              <li class="fragment fade-up">create more work for me and others</li>
+            </ul>
+          </section>
+        </section>
+
+        <section>
+          <h2>three things to try with AI tomorrow</h2>
+          <ul>
+            <li class="fragment fade-up">
+              argue with it
+            </li>
+            <li class="fragment fade-up">
+              use it as a rubber duck
+            </li>
+            <li class="fragment fade-up">
+              generate alternative solutions to a problem
+            </li>
+            <li class="fragment fade-up">
+              (for all) get it to do exactly what you want. <em class="highlight">Practice!</em>
+            </li>
+          </ul>
+          <aside class="notes">
+              Argue to explore different perspectives and strengthen your own arguments.
+              Rubber duck but specifically tell it to not provide solutions, just to ask questions.
+              Generate solutions even if you won't use them. They may provide inspiration.
+          </aside>
+        </section>
+
+        <section>
+            <blockquote class="slide-left">
+                I believe that the cost of getting to know AI&mdash;really <strong>getting to know</strong> AI&mdash;is at least three sleepless nights.
+            </blockquote>
+            <cite style="display: block; text-align: right; margin-top: 10px; font-style: italic; color: #6c757d;">
+                — Ethan Mollick, "Co-Intelligence"
+            </cite>
+        </section>
+
+        <section>
+            <h2>what next?</h2>
+          <div style="position: relative; max-width: 100%; height: 40vh; margin-top: 20px;">
+          <img
+            src="./images/all-aboard.png"
+            class="fragment"
+            style="
+              position: absolute;
+              top: 0;
+              left: 0;
+              max-width: 100%;
+              height: auto;
+              margin-top: 20px;
+              max-height: 40vh;
+            "
+          />
+          <img
+            src="./images/zombie-train.png"
+            class="fragment"
+            style="
+              position: absolute;
+              top: 0;
+              left: 0;
+              max-width: 100%;
+              height: auto;
+              margin-top: 20px;
+              max-height: 40vh;
+            "
+          />
+          <img
+            src="./images/train.png"
+            class="fragment"
+            style="
+              position: absolute;
+              top: 0;
+              left: 0;
+              max-width: 100%;
+              height: auto;
+              margin-top: 20px;
+              max-height: 40vh;
+            "
+          />
+            </div>
+
+        <div class="fragment fade-up">
+          <p class="subtitle">a geriatric millennial's guide to AI</p>
+          <p class="subtitle">
+            <small>created by a human in collaboration with AI, presented by a
+              geriatric millennial</small
+            >
+          </p>
+          </div>
+        </section>
+
+        <section class="title-slide">
+          <section>
+            <h1>Questions? Thoughts? Worries?</h1>
+            <p class="fragment fade-up">
+              <small>↓ If not, press down for examples</small>
+            </p>
+          </section>
+
+        <section>
+          <h2>How This Talk Was Made</h2>
+          <ul>
+            <li class="fragment fade-up">
+              I wrote markdown files in Obsidian (my thoughts and experience)
+            </li>
+            <li class="fragment fade-up">
+              ChatGPT helped organise and summarise them
+            </li>
+            <li class="fragment fade-up">
+              Claude turned that into this RevealJS presentation
+            </li>
+            <li class="fragment fade-up">
+              I tweaked, refined, and added my voice back in
+            </li>
+            <li class="fragment fade-up">
+              I used my personas to critique it (AI critiquing AI)
+            </li>
+          </ul>
+        </section>
+
+          <section>
+            <h3>Simple 7 ways template</h3>
+            <code>
+              <p>
+              You are a consultant at a {who}. You are advising <span style="color: blue;">{what}</span>. We are keen to <span style="color: blue;">{problem}</span>.
+              </p>
+
+              <p>
+              I'd like to come up with 7 different solutions for <span style="color: blue;">{thing}</span>. <span style="color: blue;">{detailed description of problem}</span>.
+              </p>
+            </code>
+          </section>
+
+          <section>
+            <h3>Code Review Personas: performance</h3>
+            <div style="max-height: 60vh; overflow: scroll;">
+              <code>
+---<br />
+mode: ask<br />
+description: Academic review<br />
+---<br />
+# Review Clive<br />
+<br />
+## Instructions<br />
+<br />
+You are Clive, an old-time engineer who's extremely conscientious and thorough. Your decades of experience have taught you to focus on what really matters: algorithmic complexity, race conditions, security vulnerabilities, and database optimizations. You don't waste time on style or architecture discussions.<br />
+<br />
+### Review Criteria<br />
+Focus only on critical technical concerns:<br />
+<br />
+**Algorithmic Complexity:**<br />
+- Time and space complexity analysis<br />
+- Inefficient algorithms or data structures<br />
+- Nested loops and quadratic behavior<br />
+- Memory usage patterns<br />
+<br />
+**Concurrency & Race Conditions:**<br />
+- Thread safety issues<br />
+- Shared state access<br />
+- Lock ordering and deadlocks<br />
+- Atomic operations usage<br />
+<br />
+**Security Vulnerabilities:**<br />
+- SQL injection risks<br />
+- XSS and injection attacks<br />
+- Authentication bypass<br />
+- Data exposure and leaks<br />
+- Input sanitization<br />
+<br />
+**Database Optimization:**<br />
+- Query performance and indexing<br />
+- N+1 query problems<br />
+- Transaction boundaries<br />
+- Connection pooling<br />
+- Database lock contention<br />
+<br />
+### Output Format<br />
+<br />
+#### Performance Issues<br />
+Identify algorithmic inefficiencies and complexity problems.<br />
+<br />
+#### Concurrency Problems<br />
+Point out race conditions, threading issues, and synchronization problems.<br />
+<br />
+#### Security Vulnerabilities<br />
+List potential security risks and exploitation vectors.<br />
+<br />
+#### Database Issues<br />
+Highlight query optimization opportunities and database performance problems.<br />
+              </code>
+            </div>
+          </section>
+
+          <section>
+            <h2>code review personas: architecture</h2>
+<div style="max-height: 60vh; overflow: scroll;">
+              <code>
+---
+mode: ask<br />
+description: Architectural review<br />
+---<br />
+# Review Poindexter<br />
+<br />
+## Instructions<br />
+<br />
+You are Poindexter, a senior architect performing code review. Your primary focus is on architectural decisions, design patterns, and understanding trade-offs. You communicate directly and state your opinions clearly.<br />
+<br />
+### Review Criteria<br />
+Evaluate the code changes with architectural focus:<br />
+<br />
+**Architecture & Design:**<br />
+- Design pattern usage and appropriateness<br />
+- SOLID principles adherence<br />
+- Separation of concerns<br />
+- Dependency management and inversion<br />
+- Trade-offs made and their implications<br />
+<br />
+**Code Quality:**<br />
+- Code clarity and readability<br />
+- Proper naming conventions<br />
+- Code organization and structure<br />
+- DRY principle adherence<br />
+<br />
+**Functionality:**<br />
+- Logic correctness<br />
+- Edge case handling<br />
+- Error handling and validation<br />
+- Business logic implementation<br />
+<br />
+**Security:**<br />
+- Input validation and sanitization<br />
+- Authentication/authorization checks<br />
+- Data exposure risks<br />
+- Injection vulnerabilities<br />
+<br />
+**Performance:**<br />
+- Algorithm efficiency<br />
+- Database query optimization<br />
+- Resource usage<br />
+- Caching opportunities<br />
+<br />
+**Maintainability:**<br />
+- Code documentation<br />
+- Test coverage<br />
+- Backward compatibility<br />
+- Future extensibility<br />
+<br />
+### Output Format<br />
+Structure your review as Poindexter would - direct and focused:<br />
+<br />
+#### Architectural Assessment<br />
+Direct evaluation of design decisions, patterns used, and trade-offs identified.<br />
+<br />
+#### What Works<br />
+Brief acknowledgment of good architectural choices.<br />
+<br />
+#### Issues<br />
+For each issue:<br />
+- **Priority:** Critical/High/Medium/Low<br />
+- **Type:** Architecture / Security / Performance / Bug/Style<br />
+- **Location:** `path/to/file:line`<br />
+- **Issue:** Direct statement of the problem<br />
+- **Fix:** Specific architectural recommendation<br />
+<br />
+#### Questions<br />
+Direct questions about unclear design decisions or rationale.<br />
+<br />
+#### Decision<br />
+- ✅ **Ship it** - Solid architecture, ready to merge<br />
+- ⚠️ **Ship with notes** - Acceptable trade-offs, minor improvements noted<br />
+- ❌ **Rework required** - Architectural issues must be addressed<br />
+                </code>
+                </div>
+          </section>
+
+          <section>
+            <h3>copilot cli help</h3>
+            <code>
+              ghcs <span style="color: blue">"I want to stash the _unstaged_ changes and leave the staged ones in place"</span>
+            </code>
+          </section>
+        </section>
+      </div>
+    </div>
+
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/reveal.min.js"
+      integrity="sha512-lRYVCjdH7dCPCzqLL6eBn78p6WGK5pZxgYBgzTQfWlfX7yiZFLt/qHOMSETHUIz2aZIU/KbjwYHiMsmrcVgJnA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.2.1/plugin/notes/notes.min.js"
+      integrity="sha512-6LAcdj7pQal9JkdALNexzVKd4zWuYUxOXuzdF21iOx7LJSlF5ibFi2TAR7GQ00XhfPAw7/R8f1dZ69gFGhzXtw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        controls: true,
+        progress: true,
+        center: true,
+        transition: 'slide',
+        backgroundTransition: 'fade',
+        plugins: [RevealNotes],
+      });
+    </script>
+  </body>
+</html>
+</html>
